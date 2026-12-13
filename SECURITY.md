@@ -1,8 +1,14 @@
 # Schutz des öffentlichen Profils
 
-GitHub Secret Scanning und Push Protection sind für das Profil-Repository aktiviert.
-Sie erkennen bestimmte Schlüsseltypen. Ein Push kann die README und den Commit
-sofort öffentlich machen. Der Actions-Lauf startet erst danach.
+Die Entwicklung findet in einem privaten Repository statt. Vor der Übertragung
+prüft der Freigabeprozess die Präsentationsdateien und erzeugt einen separaten
+öffentlichen Commit. Entwürfe, Quelldateien des Studios und private Commit-Texte
+werden dabei nicht übertragen. Für die automatischen Zahlen und Animationen
+läuft weiterhin eine eigene Veröffentlichung in diesem öffentlichen Repository.
+
+GitHub Secret Scanning und Push Protection sind hier aktiviert. Sie erkennen
+bestimmte Schlüsseltypen. Direkte Änderungen im öffentlichen Repository umgehen
+die private Vorprüfung und können sofort sichtbar werden.
 
 ## Vor dem Push
 
