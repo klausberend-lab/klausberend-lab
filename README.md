@@ -10,15 +10,15 @@ Ich bin Klaus aus Karlsruhe. Unter dem Namen **Pixxession Media** entwickle ich 
 
 ## Entwickler-Dashboard
 
-Die Animation zeigt mit **Beispieldaten**, wie sich Antwortzeiten, GitHub-Aktivität und der Fortschritt eines Releases verändern.
+Meine öffentlichen GitHub-Zahlen der letzten 28 und 365 Tage. [GitHub Actions](https://github.com/klausberend-lab/klausberend-lab/actions/workflows/profile.yml) aktualisiert das Dashboard und die Pixelstadt alle sechs Stunden.
 
-[![Demo des Entwickler-Dashboards mit animierten Messwerten, Aktivitätsdiagramm und Release-Fortschritt](media/dashboard.webp)](https://klausberend-lab.github.io/klausberend-lab/#dashboard)
+[![Öffentliche Repositories, Follower, gefolgte Konten und mein Beitragsverlauf](https://klausberend-lab.github.io/klausberend-lab/live/dashboard.webp)](https://klausberend-lab.github.io/klausberend-lab/#dashboard)
 
 ## Contribution City
 
-Jedes Gebäude steht für einen Tag. Je mehr Beiträge, desto höher wächst es. [Wähle in der interaktiven Stadt einen Tag aus](https://klausberend-lab.github.io/klausberend-lab/#stadt), um das passende Gebäude zu finden. Die Stadt verwendet **Beispieldaten**.
+Jeder Turm steht für einen aktiven Tag. Je mehr Beiträge, desto höher der Turm. [Wähle einen Tag im Kalender](https://klausberend-lab.github.io/klausberend-lab/#stadt), um zu sehen, wo er in der Stadt liegt.
 
-[![Animierte Pixelstadt mit Zug und farbigem Beitragskalender aus Beispieldaten](media/stadt.webp)](https://klausberend-lab.github.io/klausberend-lab/#stadt)
+[![Pixelstadt aus meinen GitHub-Beiträgen der letzten 365 Tage](https://klausberend-lab.github.io/klausberend-lab/live/stadt.webp)](https://klausberend-lab.github.io/klausberend-lab/#stadt)
 
 ## Interaktive Experimente
 

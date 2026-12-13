@@ -13,9 +13,6 @@ const now = new Date();
 const query = `query($from: DateTime!, $to: DateTime!) {
  user(login: "klausberend-lab"){
   login
-  repositories(privacy:PUBLIC, ownerAffiliations:[OWNER]) { totalCount }
-  followers { totalCount }
-  following { totalCount }
   contributionsCollection(from:$from,to:$to) {
     contributionCalendar { weeks { contributionDays { date contributionCount } } }
   }
@@ -45,11 +42,28 @@ const days = user.contributionsCollection.contributionCalendar.weeks
   .flatMap((w) => w.contributionDays)
   .filter((d) => d.date >= start.toISOString().slice(0, 10) && d.date <= today)
   .map((d) => [d.date, d.contributionCount]);
+// Use the same public counters as the profile sidebar. An installation's
+// GraphQL connections can have narrower visibility than the public account.
+const profileResponse = await fetch(
+  "https://api.github.com/users/klausberend-lab",
+  {
+    headers: {
+      Accept: "application/vnd.github+json",
+      "User-Agent": "pixxession-profile",
+      Authorization: "Bearer " + process.env.GITHUB_TOKEN,
+    },
+    signal: AbortSignal.timeout(30000),
+  },
+);
+if (!profileResponse.ok)
+  throw Error("GitHub profile " + profileResponse.status);
+const profile = await profileResponse.json();
+if (profile.login !== user.login) throw Error("Profile mismatch");
 const record = {
   at: now.toISOString(),
-  repos: user.repositories.totalCount,
-  followers: user.followers.totalCount,
-  following: user.following.totalCount,
+  repos: profile.public_repos,
+  followers: profile.followers,
+  following: profile.following,
   days,
 };
 validate(record);
