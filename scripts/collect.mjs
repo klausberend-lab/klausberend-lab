@@ -35,7 +35,7 @@ const response = await fetch("https://api.github.com/graphql", {
 });
 if (!response.ok) throw Error("GitHub API " + response.status);
 const { data, errors } = await response.json();
-if (errors?.length) throw Error(errors.map((e) => e.message).join(" / "));
+if (errors?.length) throw Error("GitHub calendar unavailable");
 const user = data.user;
 if (user?.login !== "klausberend-lab") throw Error("Unexpected public user");
 const days = user.contributionsCollection.contributionCalendar.weeks

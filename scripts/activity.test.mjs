@@ -6,7 +6,7 @@ function fixture(at = "2026-12-13") {
     repos: 1,
     followers: 0,
     following: 0,
-    at: at + "T12:00:00Z",
+    at: at + "T12:00:00.000Z",
     days: Array.from({ length: 365 }, (_, i) => [
       new Date(Date.parse(at) + (i - 364) * 86400000)
         .toISOString()
@@ -42,5 +42,12 @@ test("no activity, missing or duplicate days, negative counts", () => {
   d.days[1] = d.days[0];
   assert.throws(() => activity(d));
   d.days.pop();
+  assert.throws(() => activity(d));
+});
+test("reject additional profile and calendar fields before rendering", () => {
+  const d = fixture();
+  assert.throws(() => activity({ ...d, repository: "fixture" }));
+  assert.throws(() => activity({ ...d, at: "December 13, 2026" }));
+  d.days[100].push("fixture");
   assert.throws(() => activity(d));
 });

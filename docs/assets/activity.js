@@ -356,17 +356,21 @@ export function validate(data) {
   const number = (n) => Number.isSafeInteger(n) && n >= 0;
   if (
     !data ||
+    Object.keys(data).sort().join(",") !== "at,days,followers,following,repos" ||
+    typeof data.at !== "string" ||
     ![data.repos, data.followers, data.following].every(number) ||
     !Array.isArray(data.days) ||
     data.days.length !== 365 ||
-    !Number.isFinite(Date.parse(data.at))
+    !Number.isFinite(Date.parse(data.at)) ||
+    new Date(data.at).toISOString() !== data.at
   )
     throw Error("Invalid profile summary");
   const last = Date.parse(new Date(data.at).toISOString().slice(0, 10));
-  data.days.forEach(([date, n], i) => {
+  data.days.forEach((row, i) => {
     if (
-      date !== new Date(last + (i - 364) * dayMs).toISOString().slice(0, 10) ||
-      !number(n)
+      !Array.isArray(row) || row.length !== 2 ||
+      row[0] !== new Date(last + (i - 364) * dayMs).toISOString().slice(0, 10) ||
+      !number(row[1])
     )
       throw Error("Invalid daily contribution " + i);
   });

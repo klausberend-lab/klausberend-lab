@@ -1,12 +1,7 @@
 name: Pixxession Labs
 on:
   push:
-    branches: [main]
-    paths:
-      - "docs/**"
-      - "scripts/**"
-      - "package*.json"
-      - ".github/workflows/profile.yml"
+  pull_request:
   schedule:
     - cron: "23 2,8,14,20 * * *"
   workflow_dispatch:
@@ -15,16 +10,31 @@ permissions:
   contents: read
 
 concurrency:
-  group: pixxession-pages
+  group: pixxession-pages-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
+  security:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Scan commit history and profile files
+        run: python3 -I scripts/security.py history
+      - name: Verify that unsafe examples are rejected
+        run: python3 -B -m unittest scripts.test_security
   build:
+    needs: security
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          fetch-depth: 0
           persist-credentials: false
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
@@ -32,6 +42,8 @@ jobs:
           package-manager-cache: false
       - name: Validate calendar and chart logic
         run: npm test
+      - name: Prepare verified scanner and recheck release sources
+        run: python3 -I scripts/security.py history
       - name: Collect public GitHub metrics
         env:
           GITHUB_TOKEN: ${{ github.token }}
@@ -44,6 +56,8 @@ jobs:
             sudo apt-get install -y --no-install-recommends webp
           fi
           npm run render
+      - name: Block unexpected files, private fields, metadata and secrets
+        run: python3 -I scripts/security.py pages
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
           path: docs
